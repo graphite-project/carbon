@@ -53,4 +53,4 @@ jobs:
           codecov
       - name: Upload coverage to Codecov
         if: ${{ matrix.python-version==3.12 }}
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7

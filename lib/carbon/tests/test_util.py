@@ -89,6 +89,16 @@ class UtilTest(unittest.TestCase):
             # given tag key is invalid because it contains !
             TaggedSeries.validateTagAndValue('metric.name;ta!g=value')
 
+    def test_parse_openmetrics_brace_in_tag_value(self):
+        series = TaggedSeries.parse('http.requests{path="/users/{id}",code="200"}')
+
+        self.assertEqual(series.metric, 'http.requests')
+        self.assertEqual(series.tags, {
+            'name': 'http.requests',
+            'path': '/users/{id}',
+            'code': '200',
+        })
+
 
 # Destinations have the form:
 # <host> ::= <string without colons> | "[" <string> "]"
